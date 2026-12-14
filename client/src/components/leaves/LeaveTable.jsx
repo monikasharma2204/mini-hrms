@@ -1,4 +1,4 @@
-import { daysBetween, formatDate, titleCase } from '../../utils/format';
+import { daysBetween, formatDate, formatShortDate, titleCase } from '../../utils/format';
 import Badge from '../ui/Badge';
 import Button from '../ui/Button';
 import { Table, Td } from '../ui/Table';
@@ -28,16 +28,16 @@ export default function LeaveTable({ leaves, showEmployee = false, onReview }) {
           )}
           <Td>{titleCase(l.leaveType)}</Td>
           <Td>
-            {formatDate(l.startDate)} – {formatDate(l.endDate)}
+            {formatShortDate(l.startDate)} – {formatDate(l.endDate)}
           </Td>
           <Td>{daysBetween(l.startDate, l.endDate)}</Td>
-          <Td className="max-w-56 truncate" title={l.reason}>
+          <Td className="max-w-44 truncate" title={l.reason}>
             {l.reason}
           </Td>
           <Td>
             <Badge status={l.status} />
           </Td>
-          <Td className="max-w-48 truncate text-slate-500" title={l.adminRemarks}>
+          <Td className="max-w-36 truncate text-slate-500" title={l.adminRemarks}>
             {l.adminRemarks || '—'}
             {l.reviewedBy?.name && <span className="block text-xs">by {l.reviewedBy.name}</span>}
           </Td>

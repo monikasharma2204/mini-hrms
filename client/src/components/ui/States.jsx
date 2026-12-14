@@ -12,7 +12,7 @@ export function Spinner({ label = 'Loading…', className = '' }) {
 
 export function FullPageSpinner() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50">
+    <div className="flex min-h-screen items-center justify-center">
       <Spinner label="Loading Mini HRMS…" />
     </div>
   );
@@ -21,8 +21,10 @@ export function FullPageSpinner() {
 export function EmptyState({ title = 'Nothing here yet', message, action }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 py-10 text-center">
-      <Inbox className="h-10 w-10 text-slate-300" aria-hidden />
-      <p className="font-medium text-slate-700">{title}</p>
+      <div className="mb-1 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200/70">
+        <Inbox className="h-7 w-7 text-slate-400" aria-hidden />
+      </div>
+      <p className="font-semibold text-slate-700">{title}</p>
       {message && <p className="max-w-sm text-sm text-slate-500">{message}</p>}
       {action}
     </div>
@@ -32,7 +34,9 @@ export function EmptyState({ title = 'Nothing here yet', message, action }) {
 export function ErrorState({ message = 'Could not load data.', onRetry }) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 py-10 text-center" role="alert">
-      <AlertTriangle className="h-10 w-10 text-red-400" aria-hidden />
+      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50">
+        <AlertTriangle className="h-7 w-7 text-rose-500" aria-hidden />
+      </div>
       <p className="text-sm text-slate-600">{message}</p>
       {onRetry && (
         <Button variant="secondary" size="sm" onClick={onRetry}>

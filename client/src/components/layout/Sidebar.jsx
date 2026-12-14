@@ -1,4 +1,4 @@
-import { Building2, X } from 'lucide-react';
+import { Building2, Sparkles, X } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { NAV_ITEMS } from './navigation';
 
@@ -6,28 +6,34 @@ export default function Sidebar({ role, open, onClose }) {
   const items = NAV_ITEMS[role] ?? [];
   return (
     <>
-      {open && <div className="fixed inset-0 z-30 bg-navy-950/50 lg:hidden" onClick={onClose} aria-hidden />}
+      {open && <div className="fixed inset-0 z-30 animate-fade-in bg-navy-950/60 backdrop-blur-sm lg:hidden" onClick={onClose} aria-hidden />}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-navy-900 text-navy-100 transition-transform lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col overflow-hidden bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 text-navy-100 shadow-2xl transition-transform duration-300 lg:static lg:w-64 lg:translate-x-0 lg:shadow-none ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
         aria-label="Main navigation"
       >
-        <div className="flex h-16 items-center justify-between px-5">
-          <div className="flex items-center gap-2">
-            <div className="rounded-lg bg-blue-500 p-1.5">
+        {/* decorative glow */}
+        <div className="pointer-events-none absolute -left-20 -top-20 h-56 w-56 rounded-full bg-blue-500/20 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -bottom-24 -right-16 h-56 w-56 rounded-full bg-indigo-500/20 blur-3xl" aria-hidden />
+
+        <div className="relative flex h-16 items-center justify-between px-5">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-400 to-indigo-600 shadow-glow">
               <Building2 className="h-5 w-5 text-white" aria-hidden />
             </div>
             <div>
-              <p className="font-semibold leading-tight text-white">Mini HRMS</p>
+              <p className="font-bold leading-tight tracking-tight text-white">Mini HRMS</p>
               <p className="text-xs text-navy-300">{role === 'ADMIN' ? 'Admin Console' : 'Employee Portal'}</p>
             </div>
           </div>
-          <button type="button" onClick={onClose} className="rounded p-1 text-navy-200 hover:bg-navy-800 lg:hidden" aria-label="Close menu">
+          <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-navy-200 hover:bg-white/10 lg:hidden" aria-label="Close menu">
             <X className="h-5 w-5" />
           </button>
         </div>
-        <nav className="flex-1 space-y-1 px-3 py-4">
+
+        <p className="relative mt-4 px-6 text-[11px] font-semibold uppercase tracking-widest text-navy-400">Menu</p>
+        <nav className="relative flex-1 space-y-1 px-3 py-3">
           {items.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
@@ -35,17 +41,27 @@ export default function Sidebar({ role, open, onClose }) {
               end={end}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                  isActive ? 'bg-blue-600 text-white' : 'text-navy-200 hover:bg-navy-800 hover:text-white'
+                `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
+                  isActive
+                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-glow'
+                    : 'text-navy-200 hover:translate-x-0.5 hover:bg-white/10 hover:text-white'
                 }`
               }
             >
-              <Icon className="h-5 w-5" aria-hidden />
+              <Icon className="h-5 w-5 shrink-0" aria-hidden />
               {label}
             </NavLink>
           ))}
         </nav>
-        <p className="px-5 py-4 text-xs text-navy-300">Atbix Infotech · Mini HRMS</p>
+
+        <div className="relative m-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+          <div className="flex items-center gap-2 text-sm font-semibold text-white">
+            <Sparkles className="h-4 w-4 text-amber-300" aria-hidden />
+            AI HR Assistant
+          </div>
+          <p className="mt-1 text-xs leading-relaxed text-navy-300">Type or speak your question — tap the chat button at the bottom right.</p>
+        </div>
+        <p className="relative px-5 pb-4 text-[11px] text-navy-400">Atbix Infotech · Mini HRMS</p>
       </aside>
     </>
   );

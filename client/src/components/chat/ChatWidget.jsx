@@ -76,25 +76,30 @@ export default function ChatWidget() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-blue-600 px-4 py-3 text-sm font-medium text-white shadow-lg hover:bg-blue-700"
+          className="group fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-3.5 text-sm font-semibold text-white shadow-xl shadow-blue-600/30 transition hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-blue-600/40 active:scale-95"
           aria-label="Open HR assistant"
         >
-          <MessageCircle className="h-5 w-5" aria-hidden />
+          <span className="relative flex">
+            <MessageCircle className="h-5 w-5" aria-hidden />
+            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-indigo-600 bg-emerald-400" aria-hidden />
+          </span>
           <span className="hidden sm:inline">HR Assistant</span>
         </button>
       )}
 
       {open && (
         <section
-          className="fixed inset-x-0 bottom-0 z-50 flex h-[85vh] flex-col bg-white shadow-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:h-[560px] sm:w-[380px] sm:rounded-2xl sm:border sm:border-slate-200"
+          className="fixed inset-x-0 bottom-0 z-50 flex h-[88dvh] animate-pop flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:h-[580px] sm:max-h-[calc(100dvh-2.5rem)] sm:w-[390px] sm:rounded-2xl sm:border sm:border-slate-200"
           aria-label="HR assistant chat"
         >
-          <header className="flex items-center justify-between rounded-t-2xl bg-navy-900 px-4 py-3 text-white">
+          <header className="flex items-center justify-between bg-gradient-to-r from-navy-900 via-blue-800 to-indigo-700 px-4 py-3.5 text-white">
             <div className="flex items-center gap-2">
-              <Bot className="h-5 w-5 text-blue-300" aria-hidden />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20">
+                <Bot className="h-5 w-5 text-white" aria-hidden />
+              </span>
               <div>
                 <p className="text-sm font-semibold">HR Assistant</p>
-                <p className="text-xs text-navy-200">Answers about leave, attendance & this app</p>
+                <p className="text-xs text-blue-100/90">Type or speak · leave, attendance &amp; app help</p>
               </div>
             </div>
             <div className="flex items-center gap-1">
@@ -102,7 +107,7 @@ export default function ChatWidget() {
                 <button
                   type="button"
                   onClick={toggleVoiceReplies}
-                  className="rounded p-1.5 hover:bg-navy-800"
+                  className="rounded-lg p-1.5 transition hover:bg-white/15"
                   aria-pressed={voiceReplies}
                   aria-label={voiceReplies ? 'Mute voice replies' : 'Turn on voice replies'}
                   title={voiceReplies ? 'Voice replies on' : 'Voice replies off'}
@@ -110,10 +115,10 @@ export default function ChatWidget() {
                   {voiceReplies ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
                 </button>
               )}
-              <button type="button" onClick={clearChat} disabled={!messages.length} className="rounded p-1.5 hover:bg-navy-800 disabled:opacity-40" aria-label="Clear chat" title="Clear chat">
+              <button type="button" onClick={clearChat} disabled={!messages.length} className="rounded-lg p-1.5 transition hover:bg-white/15 disabled:opacity-40" aria-label="Clear chat" title="Clear chat">
                 <Trash2 className="h-4 w-4" />
               </button>
-              <button type="button" onClick={closeChat} className="rounded p-1.5 hover:bg-navy-800" aria-label="Close chat">
+              <button type="button" onClick={closeChat} className="rounded-lg p-1.5 transition hover:bg-white/15" aria-label="Close chat">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -127,7 +132,7 @@ export default function ChatWidget() {
                 </p>
                 <div className="flex flex-col gap-2">
                   {(SUGGESTIONS[user?.role] ?? []).map((s) => (
-                    <button key={s} type="button" onClick={() => ask(s)} className="rounded-lg border border-blue-200 bg-white px-3 py-2 text-left text-sm text-blue-700 hover:bg-blue-50">
+                    <button key={s} type="button" onClick={() => ask(s)} className="rounded-xl border border-blue-200 bg-white px-3.5 py-2.5 text-left text-sm font-medium text-blue-700 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50">
                       {s}
                     </button>
                   ))}
@@ -137,9 +142,9 @@ export default function ChatWidget() {
             {messages.map((m, i) => (
               <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div
-                  className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3 py-2 text-sm ${
+                  className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm shadow-sm ${
                     m.role === 'user'
-                      ? 'rounded-br-sm bg-blue-600 text-white'
+                      ? 'rounded-br-sm bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/20'
                       : m.error
                         ? 'rounded-bl-sm border border-red-200 bg-red-50 text-red-700'
                         : 'rounded-bl-sm border border-slate-200 bg-white text-slate-800'
@@ -192,7 +197,7 @@ export default function ChatWidget() {
               e.preventDefault();
               ask(input);
             }}
-            className="flex gap-2 border-t border-slate-200 p-3"
+            className="flex gap-2 border-t border-slate-200 bg-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
           >
             <label htmlFor="chat-input" className="sr-only">
               Your question
@@ -203,7 +208,7 @@ export default function ChatWidget() {
               onChange={(e) => setInput(e.target.value)}
               maxLength={1000}
               placeholder={speech.listening ? 'Listening…' : 'Ask about leave or attendance…'}
-              className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+              className="min-w-0 flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100"
               autoComplete="off"
             />
             {speech.canListen && (
@@ -211,8 +216,8 @@ export default function ChatWidget() {
                 type="button"
                 onClick={speech.listening ? speech.stopListening : speech.startListening}
                 disabled={isLoading}
-                className={`rounded-lg px-3 disabled:opacity-40 ${
-                  speech.listening ? 'animate-pulse bg-red-500 text-white hover:bg-red-600' : 'border border-slate-300 text-slate-600 hover:bg-slate-100'
+                className={`rounded-xl px-3 transition disabled:opacity-40 ${
+                  speech.listening ? 'animate-pulse bg-rose-500 text-white shadow-lg shadow-rose-500/30 hover:bg-rose-600' : 'border border-slate-300 text-slate-600 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-600'
                 }`}
                 aria-pressed={speech.listening}
                 aria-label={speech.listening ? 'Stop listening' : 'Ask by voice'}
@@ -221,7 +226,7 @@ export default function ChatWidget() {
                 {speech.listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
               </button>
             )}
-            <button type="submit" disabled={!input.trim() || isLoading} className="rounded-lg bg-blue-600 px-3 text-white hover:bg-blue-700 disabled:bg-blue-300" aria-label="Send message">
+            <button type="submit" disabled={!input.trim() || isLoading} className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-3.5 text-white shadow-md shadow-blue-600/25 transition hover:from-blue-700 hover:to-indigo-700 disabled:from-blue-300 disabled:to-indigo-300 disabled:shadow-none" aria-label="Send message">
               <Send className="h-4 w-4" />
             </button>
           </form>

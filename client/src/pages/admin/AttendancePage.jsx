@@ -141,11 +141,11 @@ function AttendanceRecords() {
 
 export default function AttendancePage() {
   const [tab, setTab] = useState('daily');
-  const tabClass = (t) => `rounded-md px-4 py-1.5 text-sm font-medium ${tab === t ? 'bg-white text-navy-900 shadow-sm' : 'text-slate-600 hover:text-navy-900'}`;
+  const tabClass = (t) => `flex-1 rounded-lg px-4 py-2 text-sm font-semibold transition sm:flex-none ${tab === t ? 'bg-white text-navy-900 shadow-sm' : 'text-slate-600 hover:text-navy-900'}`;
   return (
     <>
       <PageHeader title="Attendance" description="Mark daily attendance and browse historical records. Unmarked employees are never counted as absent." />
-      <div className="mb-4 inline-flex rounded-lg bg-slate-200/70 p-1" role="tablist">
+      <div className="mb-4 flex rounded-xl bg-slate-200/70 p-1 sm:inline-flex" role="tablist">
         <button type="button" role="tab" aria-selected={tab === 'daily'} className={tabClass('daily')} onClick={() => setTab('daily')}>
           Mark daily
         </button>

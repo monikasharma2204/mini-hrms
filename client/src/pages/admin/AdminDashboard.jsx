@@ -1,4 +1,4 @@
-import { CalendarCheck, CircleSlash, ClipboardList, HelpCircle, UserCheck, Users } from 'lucide-react';
+import { BarChart3, Building, CalendarCheck, CircleSlash, ClipboardList, HelpCircle, UserCheck, UserPlus, Users } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import AttendanceChart from '../../components/dashboard/AttendanceChart';
@@ -6,13 +6,13 @@ import DepartmentBreakdown from '../../components/dashboard/DepartmentBreakdown'
 import LeaveTable from '../../components/leaves/LeaveTable';
 import ReviewLeaveModal from '../../components/leaves/ReviewLeaveModal';
 import Card from '../../components/ui/Card';
-import PageHeader from '../../components/ui/PageHeader';
+import HeroBanner from '../../components/ui/HeroBanner';
 import StatCard from '../../components/ui/StatCard';
 import { EmptyState, QueryState } from '../../components/ui/States';
 import { useGetAdminDashboardQuery } from '../../services/dashboardApi';
 import { formatDate } from '../../utils/format';
 
-const linkClass = 'rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50';
+const heroLink = 'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98]';
 
 export default function AdminDashboard() {
   const query = useGetAdminDashboardQuery(undefined, { refetchOnMountOrArgChange: 30 });
@@ -21,16 +21,21 @@ export default function AdminDashboard() {
 
   return (
     <>
-      <PageHeader
-        title="Admin Dashboard"
-        description={d ? `Live overview for ${formatDate(d.date)}` : 'Live overview'}
+      <HeroBanner
+        eyebrow="Admin dashboard"
+        title="Welcome back 👋"
+        subtitle={
+          d
+            ? `Live overview for ${formatDate(d.date)} — ${d.today.present} present, ${d.today.unmarked} not marked yet and ${d.pendingLeaves} leave request${d.pendingLeaves === 1 ? '' : 's'} waiting for you.`
+            : 'Live overview of your people, attendance and leave.'
+        }
         actions={
           <>
-            <Link to="/admin/attendance" className={linkClass}>
-              Mark attendance
+            <Link to="/admin/attendance" className={`${heroLink} border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20`}>
+              <CalendarCheck className="h-4 w-4" aria-hidden /> Mark attendance
             </Link>
-            <Link to="/admin/employees" className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
-              Manage employees
+            <Link to="/admin/employees" className={`${heroLink} bg-white text-navy-900 shadow-lg hover:bg-blue-50`}>
+              <UserPlus className="h-4 w-4" aria-hidden /> Manage employees
             </Link>
           </>
         }
@@ -38,7 +43,7 @@ export default function AdminDashboard() {
       <QueryState query={query}>
         {d && (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 2xl:grid-cols-6">
               <StatCard label="Total employees" value={d.employees.total} icon={Users} tone="navy" hint="Excluding archived" />
               <StatCard label="Active employees" value={d.employees.active} icon={UserCheck} tone="blue" />
               <StatCard label="Present today" value={d.today.present} icon={CalendarCheck} tone="green" />
@@ -48,16 +53,17 @@ export default function AdminDashboard() {
             </div>
 
             <div className="grid gap-6 lg:grid-cols-3">
-              <Card title="Attendance — last 7 days" className="lg:col-span-2">
+              <Card title="Attendance — last 7 days" icon={BarChart3} className="lg:col-span-2">
                 <AttendanceChart data={d.attendanceOverview} />
               </Card>
-              <Card title="Departments">
+              <Card title="Departments" icon={Building}>
                 {d.departments.length ? <DepartmentBreakdown departments={d.departments} /> : <EmptyState title="No employees yet" />}
               </Card>
             </div>
 
             <Card
               title="Recent leave requests"
+              icon={ClipboardList}
               action={
                 <Link to="/admin/leaves" className="text-sm font-medium text-blue-600 hover:underline">
                   View all

@@ -5,19 +5,146 @@
   --color-navy-100: #dde6f3;
   --color-navy-200: #b8c9e4;
   --color-navy-300: #8aa5cf;
+  --color-navy-400: #5f7fb5;
+  --color-navy-500: #3f5f99;
   --color-navy-600: #23427e;
   --color-navy-700: #1a3366;
   --color-navy-800: #12264f;
   --color-navy-900: #0b1f4b;
   --color-navy-950: #071433;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.08);
+  --shadow-card-hover: 0 2px 4px rgb(15 23 42 / 0.05), 0 12px 28px -8px rgb(15 23 42 / 0.16);
+  --shadow-glow: 0 8px 24px -6px rgb(37 99 235 / 0.45);
+
+  --animate-fade-up: fade-up 0.35s ease-out both;
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-pop: pop 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
 }
 
 @layer base {
   body {
     @apply bg-slate-50 text-slate-800 antialiased;
+    background-image:
+      radial-gradient(60rem 30rem at 100% -10%, rgb(59 130 246 / 0.07), transparent 60%),
+      radial-gradient(40rem 24rem at -10% 110%, rgb(99 102 241 / 0.06), transparent 60%);
+    background-attachment: fixed;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-blue-600;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(148 163 184 / 0.6) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Responsive tables: on phones every row becomes a card and each cell shows its column name
+ * (data-label, filled in automatically by <Table>). Desktop keeps the normal table.
+ */
+@media (max-width: 767px) {
+  .rtable thead {
+    display: none;
+  }
+  .rtable,
+  .rtable tbody {
+    display: block;
+    width: 100%;
+  }
+  .rtable tbody {
+    display: grid;
+    gap: 0.75rem;
+    background: transparent;
+  }
+  .rtable tbody > tr {
+    display: block;
+    border: 1px solid var(--color-slate-200);
+    border-radius: 0.875rem;
+    background: white;
+    padding: 0.25rem 0.875rem;
+    box-shadow: var(--shadow-card);
+  }
+  .rtable tbody > tr > td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: none;
+    padding: 0.55rem 0;
+    white-space: normal;
+    text-align: right;
+    overflow: visible;
+  }
+  .rtable tbody > tr > td + td {
+    border-top: 1px dashed var(--color-slate-200);
+  }
+  .rtable tbody > tr > td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-slate-500);
+    text-align: left;
+  }
+  .rtable tbody > tr > td > * {
+    min-width: 0;
+  }
+  /* First cell (usually the name) reads as the card title. */
+  .rtable tbody > tr > td:first-child {
+    justify-content: flex-start;
+    text-align: left;
+    padding-top: 0.75rem;
+  }
+  .rtable tbody > tr > td:first-child::before {
+    display: none;
+  }
+  /* Action cells: full-width buttons row. */
+  .rtable tbody > tr > td[data-actions] {
+    padding-bottom: 0.75rem;
+  }
+  .rtable tbody > tr > td[data-actions]::before {
+    display: none;
+  }
+  .rtable tbody > tr > td[data-actions] > div {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+}
+
+/* Cell content wrapper added by <Table>: invisible on desktop, a block on phones. */
+.rtable .rcell {
+  display: contents;
+}
+@media (max-width: 767px) {
+  .rtable .rcell {
+    display: block;
+    min-width: 0;
   }
 }

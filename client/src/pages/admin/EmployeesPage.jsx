@@ -88,7 +88,7 @@ export default function EmployeesPage() {
       <Card>
         <FilterBar>
           <div className="relative sm:col-span-2">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" aria-hidden />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden />
             <Input aria-label="Search employees" placeholder="Search name, email, ID or designation" value={search} onChange={resetPage(setSearch)} className="pl-9" />
           </div>
           <Select aria-label="Filter by department" value={department} onChange={resetPage(setDepartment)} options={DEPARTMENTS} placeholder="All departments" />
@@ -124,21 +124,21 @@ export default function EmployeesPage() {
                   <div className="flex justify-end gap-1">
                     {e.employmentStatus !== 'ARCHIVED' && (
                       <Button size="sm" variant="ghost" icon={Pencil} onClick={() => setFormTarget(e)} aria-label={`Edit ${e.fullName}`}>
-                        <span className="hidden xl:inline">Edit</span>
+                        <span className="hidden max-md:inline xl:inline">Edit</span>
                       </Button>
                     )}
                     {e.employmentStatus === 'ACTIVE' ? (
                       <Button size="sm" variant="ghost" icon={Power} onClick={() => setConfirm({ type: 'deactivate', employee: e })} aria-label={`Deactivate ${e.fullName}`}>
-                        <span className="hidden xl:inline">Deactivate</span>
+                        <span className="hidden max-md:inline xl:inline">Deactivate</span>
                       </Button>
                     ) : (
                       <Button size="sm" variant="ghost" icon={RotateCcw} onClick={() => setConfirm({ type: 'activate', employee: e })} aria-label={`Activate ${e.fullName}`}>
-                        <span className="hidden xl:inline">{e.employmentStatus === 'ARCHIVED' ? 'Restore' : 'Activate'}</span>
+                        <span className="hidden max-md:inline xl:inline">{e.employmentStatus === 'ARCHIVED' ? 'Restore' : 'Activate'}</span>
                       </Button>
                     )}
                     {e.employmentStatus !== 'ARCHIVED' && (
                       <Button size="sm" variant="ghost" icon={Archive} className="text-red-600 hover:bg-red-50" onClick={() => setConfirm({ type: 'archive', employee: e })} aria-label={`Archive ${e.fullName}`}>
-                        <span className="hidden xl:inline">Archive</span>
+                        <span className="hidden max-md:inline xl:inline">Archive</span>
                       </Button>
                     )}
                   </div>

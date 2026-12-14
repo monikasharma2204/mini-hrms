@@ -1,4 +1,4 @@
-import { LogIn } from 'lucide-react';
+import { LogIn, ShieldCheck, UserRound } from 'lucide-react';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
@@ -43,34 +43,40 @@ export default function LoginPage() {
 
   return (
     <AuthLayout>
-      <h2 className="text-2xl font-semibold text-navy-900">Sign in</h2>
-      <p className="mt-1 text-sm text-slate-500">Use your work email and password.</p>
-
-      <form onSubmit={onSubmit} className="mt-6 space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm" noValidate>
+      <form onSubmit={onSubmit} className="space-y-4 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8" noValidate>
+        <div className="mb-2">
+          <h2 className="text-2xl font-bold tracking-tight text-navy-900">Welcome back</h2>
+          <p className="mt-1 text-sm text-slate-500">Sign in with your work email and password.</p>
+        </div>
         {error && (
-          <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+          <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700" role="alert">
             {getErrorMessage(error)}
           </div>
         )}
-        <Input label="Email" name="email" type="email" autoComplete="username" value={form.email} onChange={onChange} required />
-        <Input label="Password" name="password" type="password" autoComplete="current-password" value={form.password} onChange={onChange} required />
-        <Button type="submit" className="w-full" loading={isLoading} icon={LogIn} disabled={!form.email || !form.password}>
+        <Input label="Email" name="email" type="email" autoComplete="username" placeholder="you@company.com" value={form.email} onChange={onChange} required />
+        <Input label="Password" name="password" type="password" autoComplete="current-password" placeholder="••••••••" value={form.password} onChange={onChange} required />
+        <Button type="submit" size="lg" className="w-full" loading={isLoading} icon={LogIn} disabled={!form.email || !form.password}>
           Sign in
         </Button>
       </form>
 
-      <div className="mt-6 rounded-xl border border-dashed border-slate-300 p-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Demo accounts</p>
-        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+      <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white/60 p-4 backdrop-blur">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Demo accounts · click to fill</p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {DEMO.map((d) => (
             <button
               key={d.email}
               type="button"
               onClick={() => setForm({ email: d.email, password: d.password })}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-sm hover:border-blue-400 hover:bg-blue-50"
+              className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-left text-sm shadow-sm transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-md"
             >
-              <span className="block font-medium text-navy-900">{d.label}</span>
-              <span className="block truncate text-xs text-slate-500">{d.email}</span>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white ${d.label.startsWith('Admin') ? 'bg-gradient-to-br from-navy-600 to-navy-900' : 'bg-gradient-to-br from-blue-500 to-indigo-600'}`}>
+                {d.label.startsWith('Admin') ? <ShieldCheck className="h-4 w-4" aria-hidden /> : <UserRound className="h-4 w-4" aria-hidden />}
+              </span>
+              <span className="min-w-0">
+                <span className="block font-semibold text-navy-900">{d.label}</span>
+                <span className="block truncate text-xs text-slate-500">{d.email}</span>
+              </span>
             </button>
           ))}
         </div>
