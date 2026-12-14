@@ -1,7 +1,7 @@
 import { LogIn } from 'lucide-react';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import AuthLayout from '../components/layout/AuthLayout';
 import Button from '../components/ui/Button';
 import { Input } from '../components/ui/FormField';
@@ -59,13 +59,6 @@ export default function LoginPage() {
         </Button>
       </form>
 
-      <p className="mt-4 text-center text-sm text-slate-600">
-        New employee?{' '}
-        <Link to="/signup" className="font-medium text-blue-600 hover:underline">
-          Create an account
-        </Link>
-      </p>
-
       <div className="mt-6 rounded-xl border border-dashed border-slate-300 p-4">
         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Demo accounts</p>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -83,7 +76,7 @@ export default function LoginPage() {
         </div>
         <p className="mt-3 text-xs leading-relaxed text-slate-500">
           These demo accounts are shown only so reviewers can test the app easily. In a real deployment this
-          section would be removed, and employees would sign in with their own accounts (created by the admin or through sign-up).
+          section would be removed, and employees would sign in only with the credentials issued to them by the admin (there is no public sign-up).
         </p>
       </div>
     </AuthLayout>

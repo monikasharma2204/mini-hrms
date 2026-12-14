@@ -68,7 +68,7 @@ employee 409, overlapping leave 409).
 
 | Item | Status | Reason |
 |---|---|---|
-| Real devices / Safari / Firefox | ⚠️ Not executed | Automated run used headless Edge (Chromium) with emulated viewports only. Do a quick manual pass (checklist in INTERVIEW_PREP.md). |
+| Real devices / Safari / Firefox | ⚠️ Not executed | Automated run used headless Edge (Chromium) with emulated viewports only. Do a quick manual pass on a real phone and in Firefox/Safari. |
 | Browser E2E script in CI | ⚠️ Not committed | The Playwright script was a one-off verification harness run outside the repo (kept to the two-folder layout). |
 | Frontend automated tests | ❌ Not written | Time-boxed to backend tests (where the business rules live). |
 | Deployment (Vercel / Render / Atlas) | ⚠️ Not performed | Requires your accounts/approval; steps in README §10. |

@@ -5,7 +5,6 @@ import { useAuth } from '../hooks/useAuth';
 import DashboardLayout from '../layouts/DashboardLayout';
 import LoginPage from '../pages/LoginPage';
 import NotFoundPage from '../pages/NotFoundPage';
-import SignupPage from '../pages/SignupPage';
 import { ROLE_HOME } from '../utils/constants';
 import ProtectedRoute from './ProtectedRoute';
 
@@ -30,7 +29,6 @@ export default function AppRouter() {
       <Routes>
         <Route path="/" element={<HomeRedirect />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/signup" element={<SignupPage />} />
 
         <Route element={<ProtectedRoute roles={['ADMIN']} />}>
           <Route path="/admin" element={<DashboardLayout />}>

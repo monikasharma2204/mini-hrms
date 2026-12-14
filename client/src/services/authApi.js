@@ -28,19 +28,6 @@ export const authApi = baseApi.injectEndpoints({
         }
       },
     }),
-    signup: build.mutation({
-      query: (body) => ({ url: '/auth/signup', method: 'POST', body }),
-      transformResponse: unwrapData,
-      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
-        try {
-          const { data } = await queryFulfilled;
-          dispatch(baseApi.util.resetApiState());
-          dispatch(sessionStarted(data));
-        } catch {
-          /* error is shown by the signup form */
-        }
-      },
-    }),
     logout: build.mutation({
       query: () => ({ url: '/auth/logout', method: 'POST' }),
       async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
@@ -55,4 +42,4 @@ export const authApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useMeQuery, useLoginMutation, useSignupMutation, useLogoutMutation } = authApi;
+export const { useMeQuery, useLoginMutation, useLogoutMutation } = authApi;

@@ -8,6 +8,7 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "seed": "node src/seed/seed.js",
+    "create-demo-users": "node src/seed/createDemoUsers.js",
     "test": "vitest run",
     "lint": "eslint ."
   },

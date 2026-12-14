@@ -19,10 +19,3 @@ export const chatLimiter = rateLimit({
   limit: 15,
   message: { success: false, message: 'Too many chat messages. Please wait a minute.' },
 });
-
-export const signupLimiter = rateLimit({
-  ...common,
-  windowMs: 60 * 60 * 1000,
-  limit: 5,
-  message: { success: false, message: 'Too many sign-up attempts. Please try again later.' },
-});

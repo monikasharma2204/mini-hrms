@@ -1,7 +1,5 @@
 import { env } from '../config/env.js';
 import { authService } from '../services/auth.service.js';
-import { employeeService } from '../services/employee.service.js';
-import { todayString } from '../utils/date.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 
 const cookieOptions = () => ({
@@ -19,24 +17,14 @@ const parseDurationMs = (value) => {
   return Number(m[1]) * { s: 1e3, m: 6e4, h: 3.6e6, d: 8.64e7 }[m[2]];
 };
 
-function startSession(res, { token, csrfToken, user }, status = 200) {
+function startSession(res, { token, csrfToken, user }) {
   res.cookie(env.cookieName, token, { ...cookieOptions(), maxAge: parseDurationMs(env.jwtExpiresIn) });
-  res.status(status).json({ success: true, data: { user, csrfToken } });
+  res.json({ success: true, data: { user, csrfToken } });
 }
 
 export const authController = {
   login: asyncHandler(async (req, res) => {
     startSession(res, await authService.login(req.body));
-  }),
-
-  /**
-   * Employee self-signup. Reuses the admin "create employee" logic (unique email, auto employee ID,
-   * linked user + profile with rollback), so the role is always EMPLOYEE. Joining date is today.
-   * On success the new employee is signed in straight away.
-   */
-  signup: asyncHandler(async (req, res) => {
-    await employeeService.create({ ...req.body, joiningDate: todayString() });
-    startSession(res, await authService.login({ email: req.body.email, password: req.body.password }), 201);
   }),
 
   logout: (_req, res) => {

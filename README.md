@@ -4,8 +4,11 @@ A full-stack **MERN** Human Resource Management System built for the Atbix Infot
 Admins manage employees, mark attendance and review leave; employees track their attendance, apply for leave and ask an
 **AI HR assistant** (Google Gemini) about their own data. Every number on screen comes from MongoDB — nothing is hard-coded.
 
-> Built with AI-assisted development (Claude Code) under my direction. See `INTERVIEW_PREP.md` for an honest description of
-> my contribution and the concepts I can explain.
+**Live demo:** <https://mini-hrms-two.vercel.app> · **API:** <https://mini-hrms-eiii.onrender.com/api/health>
+(free Render instance — the first request after idle can take ~30–50 s). Demo logins are listed in §5.
+
+> Built with AI-assisted development (Claude Code) under my direction. The team plan (3 developers, responsibilities,
+> tracking, timeline) is in `PROJECT_MANAGEMENT.md`; verified test runs are in `TEST_RESULTS.md`.
 
 ---
 
@@ -66,7 +69,7 @@ Frontend: pages (route-level, lazy-loaded) compose reusable components; RTK Quer
 Mini HRMS/
 ├── package.json            # root scripts: dev, seed, test, lint, build
 ├── render.yaml             # Render blueprint for the API
-├── README.md · PROJECT_MANAGEMENT.md · INTERVIEW_PREP.md · TEST_RESULTS.md
+├── README.md · PROJECT_MANAGEMENT.md · TEST_RESULTS.md
 ├── server/
 │   ├── src/
 │   │   ├── app.js / server.js          # app factory (used by tests) / process entry
@@ -182,6 +185,7 @@ npm run dev
 |---|---|
 | `npm run dev` | API (node --watch) + Vite dev server via `concurrently` |
 | `npm run seed` / `npm run seed:reset` | Seed 1 admin, 10 employees, 7 departments, ~94 attendance rows, 9 leaves |
+| `npm run create-demo-users` | Add only the admin + one demo employee to an existing (e.g. live) database, without touching other data |
 | `npm test` | 61 backend unit + integration tests on `mini_hrms_test` |
 | `npm run lint` | ESLint on server and client |
 | `npm run build` | Production build of the client into `client/dist` |
@@ -245,6 +249,10 @@ State-changing requests (POST/PATCH/DELETE) need the `X-CSRF-Token` header retur
 
 * Floating widget on every dashboard page: suggested questions (role-specific), conversation, loading state, error
   messages, clear chat.
+* **Voice assistant (free, no API key):** a mic button uses the browser's Web Speech API to turn speech into text
+  (Chrome/Edge), and answers to spoken questions are read aloud with speech synthesis (all modern browsers); a speaker
+  toggle mutes voice replies and every answer has a *Listen* button. The recognised text goes through the same
+  authenticated `POST /api/chat` endpoint, so voice adds no new backend surface. The mic is hidden where unsupported.
 * `POST /api/chat` loads **only the caller's authorised data** using the same services as the dashboards
   (employee → own profile/attendance/leaves; admin → aggregate counts only) and passes it to Gemini in a system
   instruction with strict rules: answer only HRMS questions, never invent HR policy or records, never reveal other
@@ -292,7 +300,10 @@ authorization/data isolation, dashboard accuracy, AI chat (Gemini mocked), date/
 * Root directory `server`, build `npm ci`, start `npm start`, health check path `/api/health`.
 * Env: `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET` (long random), `CLIENT_ORIGIN=https://<your-app>.vercel.app`,
   `BUSINESS_TIMEZONE=Asia/Kolkata`, `GEMINI_API_KEY`, `GEMINI_MODEL`.
-* Seed once from the Render Shell: `npm run seed`.
+* Seed once from the Render Shell: `npm run seed`, or from your own machine against the Atlas URI:
+  `npm run create-demo-users` (adds only the admin + one demo employee and never touches existing data). If Node
+  reports `querySrv ECONNREFUSED` locally, also set `DNS_SERVERS=8.8.8.8,1.1.1.1`.
+* There is no public sign-up: employee accounts are created only by the admin (Employees → Add Employee).
 
 **Vercel (client)**
 * Import the repo, root directory `client`, framework Vite (build `npm run build`, output `dist`).
